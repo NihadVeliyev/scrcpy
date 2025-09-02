@@ -701,7 +701,8 @@ sc_input_manager_get_binding(const struct sc_mouse_binding_set *bindings,
         case SDL_BUTTON_LEFT:
             return SC_MOUSE_BINDING_CLICK;
         case SDL_BUTTON_RIGHT:
-            return bindings->right_click;
+            // Disable right-click BACK functionality - always return DISABLED
+            return SC_MOUSE_BINDING_DISABLED;
         case SDL_BUTTON_MIDDLE:
             return bindings->middle_click;
         case SDL_BUTTON_X1:
